@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07141b">
+    <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pickup">
+  <title>Pickup Hockey</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#102833"/>
+          <rect x="8" y="30" width="48" height="5" rx="2.5" fill="#79d7ff"/>
+          <circle cx="42" cy="32.5" r="7" fill="#ff4d3a"/>
+        </svg>
+        <div>
+          <p class="brand-kicker">Idaho Ice World</p>
+          <h1>Pickup</h1>
+        </div>
+      </div>
+      <button type="button" class="sync" id="sync-btn" data-action="sync">Sync</button>
+    </header>
+    <div id="offline-banner" class="offline" hidden>Saved on this phone. Sync when you have a signal.</div>
+    <main id="view"></main>
+    <nav class="nav" aria-label="Sections">
+      <button type="button" id="nav-wallet" data-action="nav" data-tab="wallet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        Wallet
+      </button>
+      <button type="button" id="nav-buy" data-action="nav" data-tab="buy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+        Buy
+      </button>
+      <button type="button" id="nav-settings" data-action="nav" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>
+        Settings
+      </button>
+    </nav>
+    <div id="toast" class="toast" hidden></div>
+    <div id="gate" class="gate" hidden>
+      <div class="gate-bar">
+        <p>Brightness up. Pinch the barcode if the scanner wants it bigger.</p>
+        <div class="gate-actions">
+          <button type="button" id="gate-bigger" data-action="gate-bigger">Bigger</button>
+          <button type="button" class="gate-done" data-action="gate-close">Done</button>
+        </div>
+      </div>
+      <div id="gate-scroll" class="gate-scroll">
+        <img id="gate-img" alt="Admission ticket">
+        <p id="gate-meta"></p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
